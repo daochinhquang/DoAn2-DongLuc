@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin_page.css" />
+    <title>Quản Trị Admin - Động Lực Sport</title>
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-text">Động Lực Sport</div>
+        <div class="tagline">Admin Panel</div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active" data-section="dashboard">
+          <i class="fas fa-chart-line"></i>
+          <span>Tổng Quan</span>
+        </li>
+        <li data-section="products">
+          <i class="fas fa-box"></i>
+          <span>Quản Lý Sản Phẩm</span>
+        </li>
+        <li data-section="orders">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Đơn Hàng</span>
+        </li>
+        <li data-section="customers">
+          <i class="fas fa-users"></i>
+          <span>Khách Hàng</span>
+        </li>
+        <li data-section="categories">
+          <i class="fas fa-tags"></i>
+          <span>Danh Mục</span>
+        </li>
+        <li data-section="settings">
+          <i class="fas fa-cog"></i>
+          <span>Cài Đặt</span>
+        </li>
+        <li onclick="window.location.href='index.html'">
+          <i class="fas fa-home"></i>
+          <span>Về Trang Chủ</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <div class="admin-header">
+        <h1>Quản Trị Hệ Thống</h1>
+        <div class="admin-user">
+          <span>Admin</span>
+          <i
+            class="fas fa-user-circle"
+            style="font-size: 40px; color: #e32636"
+          ></i>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div class="content-section active" id="dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+            <div class="stat-value">150</div>
+            <div class="stat-label">Tổng Sản Phẩm</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+            <div class="stat-value">89</div>
+            <div class="stat-label">Đơn Hàng Mới</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-value">1,234</div>
+            <div class="stat-label">Khách Hàng</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="stat-value">45.2M</div>
+            <div class="stat-label">Doanh Thu (VNĐ)</div>
+          </div>
+        </div>
+
+        <div
+          style="
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+          "
+        >
+          <h2 style="color: #333; margin-bottom: 20px">Đơn Hàng Gần Đây</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mã ĐH</th>
+                <th>Khách Hàng</th>
+                <th>Sản Phẩm</th>
+                <th>Tổng Tiền</th>
+                <th>Trạng Thái</th>
+                <th>Ngày</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>#DH001</td>
+                <td>Nguyễn Văn A</td>
+                <td>Bóng chuyền da Geru Star</td>
+                <td>350,000 VNĐ</td>
+                <td><span style="color: green">✓ Đã giao</span></td>
+                <td>13/10/2025</td>
+              </tr>
+              <tr>
+                <td>#DH002</td>
+                <td>Trần Thị B</td>
+                <td>Giày bóng chuyền Mizuno Wave</td>
+                <td>1,200,000 VNĐ</td>
+                <td><span style="color: orange">⏳ Đang xử lý</span></td>
+                <td>13/10/2025</td>
+              </tr>
+              <tr>
+                <td>#DH003</td>
+                <td>Lê Văn C</td>
+                <td>Lưới bóng chuyền tiêu chuẩn</td>
+                <td>350,000 VNĐ</td>
+                <td><span style="color: blue">📦 Đang giao</span></td>
+                <td>12/10/2025</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Products Section -->
+      <div class="content-section" id="products">
+        <div class="section-header">
+          <h2>Quản Lý Sản Phẩm</h2>
+          <button class="btn" onclick="openModal('productModal')">
+            <i class="fas fa-plus"></i> Thêm Sản Phẩm
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <input
+            type="text"
+            placeholder="Tìm kiếm sản phẩm..."
+            id="productSearch"
+          />
+          <button class="btn"><i class="fas fa-search"></i> Tìm</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Hình Ảnh</th>
+              <th>Tên Sản Phẩm</th>
+              <th>Danh Mục</th>
+              <th>Giá</th>
+              <th>Tồn Kho</th>
+              <th>Trạng Thái</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody">
+            <!-- NOTE:
+                 - Hàng demo có thể để lại hoặc xoá.
+                 - product-store.js của bạn có renderAdminTableFromStorage() sẽ tự render từ localStorage.
+            -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Orders Section -->
+      <div class="content-section" id="orders">
+        <div class="section-header">
+          <h2>Quản Lý Đơn Hàng</h2>
+          <select class="btn" style="cursor: pointer">
+            <option>Tất cả đơn hàng</option>
+            <option>Đang xử lý</option>
+            <option>Đang giao</option>
+            <option>Đã giao</option>
+            <option>Đã hủy</option>
+          </select>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Mã ĐH</th>
+              <th>Khách Hàng</th>
+              <th>Số Điện Thoại</th>
+              <th>Sản Phẩm</th>
+              <th>Tổng Tiền</th>
+              <th>Trạng Thái</th>
+              <th>Ngày Đặt</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#DH001</td>
+              <td>Nguyễn Văn A</td>
+              <td>0912345678</td>
+              <td>Bóng chuyền da Geru Star</td>
+              <td>350,000 VNĐ</td>
+              <td><span style="color: green">Đã giao</span></td>
+              <td>13/10/2025</td>
+              <td class="action-buttons">
+                <button class="btn-edit">
+                  <i class="fas fa-eye"></i> Chi tiết
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>#DH002</td>
+              <td>Trần Thị B</td>
+              <td>0987654321</td>
+              <td>Giày bóng chuyền Mizuno Wave</td>
+              <td>1,200,000 VNĐ</td>
+              <td><span style="color: orange">Đang xử lý</span></td>
+              <td>13/10/2025</td>
+              <td class="action-buttons">
+                <button class="btn-edit">
+                  <i class="fas fa-eye"></i> Chi tiết
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Customers Section -->
+      <div class="content-section" id="customers">
+        <div class="section-header">
+          <h2>Quản Lý Khách Hàng</h2>
+          <button class="btn">
+            <i class="fas fa-file-export"></i> Xuất Excel
+          </button>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Tìm kiếm khách hàng..." />
+          <button class="btn"><i class="fas fa-search"></i> Tìm</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Họ Tên</th>
+              <th>Email</th>
+              <th>Số ĐT</th>
+              <th>Địa Chỉ</th>
+              <th>Đơn Hàng</th>
+              <th>Ngày Đăng Ký</th>
+              <th>Thao Tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#KH001</td>
+              <td>Nguyễn Văn A</td>
+              <td>nguyenvana@email.com</td>
+              <td>0912345678</td>
+              <td>Hà Nội</td>
+              <td>5</td>
+              <td>01/10/2025</td>
+              <td class="action-buttons">
+                <button class="btn-edit"><i class="fas fa-eye"></i> Xem</button>
+              </td>
+            </tr>
+            <tr>
+              <td>#KH002</td>
+              <td>Trần Thị B</td>
+              <td>tranthib@email.com</td>
+              <td>0987654321</td>
+              <td>Hồ Chí Minh</td>
+              <td>3</td>
+              <td>05/10/2025</td>
+              <td class="action-buttons">
+                <button class="btn-edit"><i class="fas fa-eye"></i> Xem</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Categories Section -->
+      <div class="content-section" id="categories">
+        <div class="section-header">
+          <h2>Quản Lý Danh Mục</h2>
+          <button class="btn" onclick="openModal('categoryModal')">
+            <i class="fas fa-plus"></i> Thêm Danh Mục
+          </button>
+        </div>
+
+        <!-- ✅ Đổi toàn bộ danh mục từ "Mũ ..." sang bóng chuyền -->
+        <div class="form-grid" style="margin-top: 20px">
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              border: 2px solid #e32636;
+            "
+          >
+            <h3 style="color: #e32636; margin-bottom: 10px">Bóng chuyền da</h3>
+            <p>Số sản phẩm: (tự cập nhật)</p>
+            <div class="action-buttons" style="margin-top: 10px">
+              <button class="btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+              <button class="btn-delete">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              border: 2px solid #0093e9;
+            "
+          >
+            <h3 style="color: #0093e9; margin-bottom: 10px">Bóng chuyền hơi</h3>
+            <p>Số sản phẩm: (tự cập nhật)</p>
+            <div class="action-buttons" style="margin-top: 10px">
+              <button class="btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+              <button class="btn-delete">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              border: 2px solid #56ab2f;
+            "
+          >
+            <h3 style="color: #56ab2f; margin-bottom: 10px">
+              Giày bóng chuyền
+            </h3>
+            <p>Số sản phẩm: (tự cập nhật)</p>
+            <div class="action-buttons" style="margin-top: 10px">
+              <button class="btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+              <button class="btn-delete">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              border: 2px solid #e2702e;
+            "
+          >
+            <h3 style="color: #e2702e; margin-bottom: 10px">
+              Quần áo bóng chuyền
+            </h3>
+            <p>Số sản phẩm: (tự cập nhật)</p>
+            <div class="action-buttons" style="margin-top: 10px">
+              <button class="btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+              <button class="btn-delete">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              border: 2px solid #2e86de;
+            "
+          >
+            <h3 style="color: #2e86de; margin-bottom: 10px">
+              Bó gối – Bảo vệ gối
+            </h3>
+            <p>Số sản phẩm: (tự cập nhật)</p>
+            <div class="action-buttons" style="margin-top: 10px">
+              <button class="btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+              <button class="btn-delete">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              border: 2px solid #16a085;
+            "
+          >
+            <h3 style="color: #16a085; margin-bottom: 10px">
+              Phụ kiện bóng chuyền
+            </h3>
+            <p>Số sản phẩm: (tự cập nhật)</p>
+            <div class="action-buttons" style="margin-top: 10px">
+              <button class="btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+              <button class="btn-delete">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 10px;
+              border: 2px solid #7b2ff7;
+            "
+          >
+            <h3 style="color: #7b2ff7; margin-bottom: 10px">
+              Lưới bóng chuyền
+            </h3>
+            <p>Số sản phẩm: (tự cập nhật)</p>
+            <div class="action-buttons" style="margin-top: 10px">
+              <button class="btn-edit"><i class="fas fa-edit"></i> Sửa</button>
+              <button class="btn-delete">
+                <i class="fas fa-trash"></i> Xóa
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="content-section" id="settings">
+        <div class="section-header">
+          <h2>Cài Đặt Hệ Thống</h2>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tên Website</label>
+            <input type="text" value="Động Lực Sport" />
+          </div>
+          <div class="form-group">
+            <label>Email Liên Hệ</label>
+            <input type="email" value="dualeotheme@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>Số Điện Thoại</label>
+            <input type="tel" value="0869600890" />
+          </div>
+          <div class="form-group">
+            <label>Địa Chỉ</label>
+            <input type="text" value="268 Cầu Giấy, Quận Cầu Giấy, Hà Nội" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1">
+            <label>Giới Thiệu</label>
+            <textarea>
+Chúng tôi chuyên cung cấp các sản phẩm liên quan đến bóng chuyền dành cho mọi người.</textarea
+            >
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right">
+          <button class="btn-secondary btn" style="margin-right: 10px">
+            Hủy
+          </button>
+          <button class="btn btn-success">Lưu Thay Đổi</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Thêm Sản Phẩm Mới</h2>
+          <span class="modal-close" onclick="closeModal('productModal')"
+            >&times;</span
+          >
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="prodName">Tên Sản Phẩm</label>
+            <input
+              id="prodName"
+              type="text"
+              placeholder="Nhập tên sản phẩm"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="prodCat">Danh Mục</label>
+            <!-- ✅ Đổi danh mục theo bóng chuyền + có value chuẩn -->
+            <select id="prodCat" required>
+              <option value="" disabled selected>Chọn danh mục</option>
+
+              <option value="Bóng chuyền da">Bóng chuyền da</option>
+              <option value="Bóng chuyền hơi">Bóng chuyền hơi</option>
+              <option value="Giày bóng chuyền">Giày bóng chuyền</option>
+              <option value="Quần áo bóng chuyền">Quần áo bóng chuyền</option>
+
+              <option value="Bó gối – Bảo vệ gối">Bó gối – Bảo vệ gối</option>
+              <option value="Bó gối bóng chuyền">Bó gối bóng chuyền</option>
+
+              <option value="Phụ kiện bóng chuyền">Phụ kiện bóng chuyền</option>
+              <option value="Lưới bóng chuyền">Lưới bóng chuyền</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prodPrice">Giá (VNĐ)</label>
+            <input
+              id="prodPrice"
+              type="number"
+              placeholder="Nhập giá sản phẩm"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="prodQty">Số Lượng</label>
+            <input
+              id="prodQty"
+              type="number"
+              placeholder="Nhập số lượng"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1">
+            <label for="prodDesc">Mô Tả</label>
+            <textarea
+              id="prodDesc"
+              placeholder="Nhập mô tả sản phẩm"
+            ></textarea>
+          </div>
+
+          <div class="form-group" style="grid-column: 1 / -1">
+            <label for="prodImage">Hình Ảnh</label>
+            <input id="prodImage" type="file" accept="image/*" />
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('productModal')"
+          >
+            Hủy
+          </button>
+          <!-- ✅ Dùng id để bắt sự kiện, tránh bắt theo textContent -->
+          <button
+            id="btnSaveProduct"
+            class="btn btn-success"
+            style="margin-left: 10px"
+            type="button"
+          >
+            Thêm Sản Phẩm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal" id="categoryModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Thêm Danh Mục Mới</h2>
+          <span class="modal-close" onclick="closeModal('categoryModal')"
+            >&times;</span
+          >
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group" style="grid-column: 1 / -1">
+            <label>Tên Danh Mục</label>
+            <input id="catName" type="text" placeholder="Nhập tên danh mục" />
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1">
+            <label>Mô Tả</label>
+            <textarea id="catDesc" placeholder="Nhập mô tả danh mục"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right">
+          <button
+            class="btn-secondary btn"
+            onclick="closeModal('categoryModal')"
+            type="button"
+          >
+            Hủy
+          </button>
+          <button
+            id="btnSaveCategory"
+            class="btn btn-success"
+            style="margin-left: 10px"
+            type="button"
+          >
+            Thêm Danh Mục
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script UI (giữ lại) -->
+    <script>
+      // Navigation between sections
+      const menuItems = document.querySelectorAll(
+        ".sidebar-menu li[data-section]"
+      );
+      const sections = document.querySelectorAll(".content-section");
+
+      menuItems.forEach((item) => {
+        item.addEventListener("click", function () {
+          menuItems.forEach((mi) => mi.classList.remove("active"));
+          this.classList.add("active");
+          sections.forEach((section) => section.classList.remove("active"));
+          const sectionId = this.getAttribute("data-section");
+          document.getElementById(sectionId).classList.add("active");
+        });
+      });
+
+      function openModal(modalId) {
+        document.getElementById(modalId).classList.add("active");
+      }
+      function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove("active");
+      }
+
+      window.addEventListener("click", function (event) {
+        if (event.target.classList.contains("modal")) {
+          event.target.classList.remove("active");
+        }
+      });
+
+      // Product search functionality
+      const productSearch = document.getElementById("productSearch");
+      if (productSearch) {
+        productSearch.addEventListener("input", function () {
+          const searchTerm = this.value.toLowerCase();
+          const rows = document.querySelectorAll("#productTableBody tr");
+          rows.forEach((row) => {
+            const productName = row.cells[1]?.textContent?.toLowerCase() || "";
+            row.style.display = productName.includes(searchTerm) ? "" : "none";
+          });
+        });
+      }
+
+      // Delete button confirmation (table rows)
+      document.addEventListener("click", function (e) {
+        if (
+          e.target.classList.contains("btn-delete") ||
+          e.target.closest(".btn-delete")
+        ) {
+          const isSure = confirm("Bạn có chắc chắn muốn xóa mục này không?");
+          if (!isSure) return;
+
+          const row = e.target.closest("tr");
+          if (row) {
+            row.remove();
+            alert("Đã xóa thành công!");
+          }
+        }
+      });
+
+      // Edit button alert (placeholder)
+      document.addEventListener("click", function (e) {
+        if (
+          e.target.classList.contains("btn-edit") ||
+          e.target.closest(".btn-edit")
+        ) {
+          const row = e.target.closest("tr");
+          if (row) {
+            const itemName = row.cells[1]
+              ? row.cells[1].textContent
+              : "mục này";
+            alert(
+              'Chức năng chỉnh sửa "' + itemName + '" đang được phát triển'
+            );
+          }
+        }
+      });
+
+      // Save settings
+      document.addEventListener("click", function (e) {
+        if (e.target.textContent === "Lưu Thay Đổi") {
+          alert("Cài đặt đã được lưu thành công!");
+        }
+      });
+
+      // Add category functionality (placeholder)
+      document.addEventListener("click", function (e) {
+        if (e.target.closest("#btnSaveCategory")) {
+          alert("Danh mục mới đã được thêm thành công!");
+          closeModal("categoryModal");
+        }
+      });
+
+      // Animate stats on load
+      window.addEventListener("load", function () {
+        const statValues = document.querySelectorAll(".stat-value");
+        statValues.forEach((stat) => {
+          stat.style.opacity = "0";
+          setTimeout(() => {
+            stat.style.transition = "opacity 0.5s ease-in";
+            stat.style.opacity = "1";
+          }, 100);
+        });
+      });
+
+      // Responsive sidebar toggle for mobile
+      let sidebarOpen = true;
+      function toggleSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const mainContent = document.querySelector(".main-content");
+
+        if (window.innerWidth <= 576) {
+          if (sidebarOpen) {
+            sidebar.style.transform = "translateX(-100%)";
+            mainContent.style.marginLeft = "0";
+            mainContent.style.width = "100%";
+          } else {
+            sidebar.style.transform = "translateX(0)";
+            mainContent.style.marginLeft = "60px";
+            mainContent.style.width = "calc(100% - 60px)";
+          }
+          sidebarOpen = !sidebarOpen;
+        }
+      }
+
+      if (window.innerWidth <= 576) {
+        const header = document.querySelector(".admin-header");
+        const hamburger = document.createElement("div");
+        hamburger.innerHTML =
+          '<i class="fas fa-bars" style="font-size: 24px; cursor: pointer;"></i>';
+        hamburger.onclick = toggleSidebar;
+        header.insertBefore(hamburger, header.firstChild);
+      }
+
+      // Table sorting functionality
+      document.querySelectorAll(".data-table th").forEach((header, index) => {
+        const allTh = document.querySelectorAll(".data-table th").length;
+        if (index < allTh - 1) {
+          header.style.cursor = "pointer";
+          header.addEventListener("click", function () {
+            const table = this.closest("table");
+            const tbody = table.querySelector("tbody");
+            const rows = Array.from(tbody.querySelectorAll("tr"));
+
+            rows.sort((a, b) => {
+              const aValue = a.cells[index]?.textContent || "";
+              const bValue = b.cells[index]?.textContent || "";
+              return aValue.localeCompare(bValue);
+            });
+
+            rows.forEach((row) => tbody.appendChild(row));
+          });
+        }
+      });
+
+      // Export to Excel functionality (placeholder)
+      document.addEventListener("click", function (e) {
+        if (
+          e.target.textContent.includes("Xuất Excel") ||
+          e.target.closest("button")?.textContent.includes("Xuất Excel")
+        ) {
+          alert(
+            "Chức năng xuất Excel đang được phát triển. Dữ liệu sẽ được xuất ra file Excel."
+          );
+        }
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey && e.key === "n") {
+          e.preventDefault();
+          if (
+            document.getElementById("products").classList.contains("active")
+          ) {
+            openModal("productModal");
+          }
+        }
+
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal.active").forEach((modal) => {
+            modal.classList.remove("active");
+          });
+        }
+      });
+
+      console.log("Admin Panel Động Lực Sport - Đã tải thành công!");
+    </script>
+
+    <!-- ✅ Script module: thêm sản phẩm -> localStorage (đúng danh mục bóng chuyền) -->
+    <script type="module">
+      import {
+        addProduct,
+        updateProduct,
+        removeProduct,
+        getProducts,
+        renderAdminTableFromStorage,
+      } from "./product-store.js";
+
+      function fileToDataUrl(file) {
+        return new Promise((resolve) => {
+          if (!file) return resolve(null);
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      let editingId = null;
+
+      // ✅ Thêm / cập nhật sản phẩm
+      document.addEventListener("click", async (e) => {
+        const btn = e.target.closest("#btnSaveProduct");
+        if (!btn) return;
+
+        const modal = document.getElementById("productModal");
+        const nameEl = modal.querySelector("#prodName");
+        const catEl = modal.querySelector("#prodCat");
+        const priceEl = modal.querySelector("#prodPrice");
+        const qtyEl = modal.querySelector("#prodQty");
+        const descEl = modal.querySelector("#prodDesc");
+        const imgEl = modal.querySelector("#prodImage");
+
+        const name = (nameEl.value || "").trim();
+        const category = catEl.value;
+        const price = Number(priceEl.value || 0);
+        const qty = Number(qtyEl.value || 0);
+        const desc = (descEl.value || "").trim();
+
+        if (!name) return alert("Vui lòng nhập tên sản phẩm!");
+        if (!category) return alert("Vui lòng chọn danh mục!");
+        if (price <= 0) return alert("Giá phải lớn hơn 0!");
+        if (qty < 0) return alert("Số lượng không hợp lệ!");
+
+        const imgData = await fileToDataUrl(imgEl.files?.[0]);
+
+        const payload = {
+          id: editingId || "p_" + Date.now(),
+          name,
+          category: category || "Bóng chuyền da",
+          price,
+          qty,
+          desc,
+          image:
+            imgData ||
+            (editingId
+              ? getProducts().find((p) => p.id === editingId)?.image
+              : null),
+        };
+
+        if (editingId) {
+          updateProduct(payload);
+          alert("Đã cập nhật sản phẩm!");
+        } else {
+          addProduct(payload);
+          alert("Đã thêm sản phẩm!");
+        }
+
+        renderAdminTableFromStorage();
+        editingId = null;
+
+        // reset form
+        nameEl.value = "";
+        catEl.selectedIndex = 0;
+        priceEl.value = "";
+        qtyEl.value = "";
+        descEl.value = "";
+        imgEl.value = "";
+        modal.classList.remove("active");
+      });
+
+      document.addEventListener("click", function (e) {
+        const delBtn = e.target.closest(".btn-delete");
+        if (!delBtn) return;
+
+        if (delBtn.closest("#productTableBody")) return;
+
+        const ok = confirm("Bạn có chắc chắn muốn xóa mục này không?");
+        if (!ok) return;
+
+        const card = delBtn.closest(".form-grid > div");
+        if (card) card.remove();
+
+        alert("Đã xóa thành công!");
+      });
+
+      document.addEventListener("click", (e) => {
+        const editBtn = e.target.closest(".btn-edit");
+        if (!editBtn) return;
+
+        const row = editBtn.closest("#productTableBody tr");
+        if (!row) return;
+
+        const id = row.dataset.id;
+        const p = getProducts().find((x) => x.id === id);
+        if (!p) return;
+
+        const modal = document.getElementById("productModal");
+        modal.querySelector("#prodName").value = p.name || "";
+        modal.querySelector("#prodCat").value = p.category || "Bóng chuyền da";
+        modal.querySelector("#prodPrice").value = p.price || 0;
+        modal.querySelector("#prodQty").value = p.qty || 0;
+        modal.querySelector("#prodDesc").value = p.desc || "";
+        modal.querySelector("#prodImage").value = "";
+
+        editingId = id;
+        modal.classList.add("active");
+      });
+
+      window.addEventListener("load", () => {
+        renderAdminTableFromStorage();
+      });
+    </script>
+  </body>
+</html>

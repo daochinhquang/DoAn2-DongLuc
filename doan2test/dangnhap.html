@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://theme.hstatic.net/1000324420/1000664192/14/favicon.png?v=52"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="dangnhap.css" />
+    <title>Đăng Nhập - Động Lực Sport</title>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-box">
+        <div class="logo-text">Động Lực Sport</div>
+        <div class="tagline">Bay lên cùng bóng chuyền</div>
+        <h2>Chào mừng bạn</h2>
+
+        <div class="admin-hint">
+          <i class="fas fa-info-circle"></i> <strong>Đăng nhập Admin:</strong
+          ><br />
+          Tài khoản: <strong>admin</strong> | Mật khẩu:
+          <strong>admin123</strong>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Tài khoản / Email</label>
+            <input
+              type="text"
+              id="email"
+              placeholder="Nhập tài khoản hoặc email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Nhập mật khẩu"
+              required
+            />
+            <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+          </div>
+
+          <button type="submit" class="main-btn">
+            <i class="fas fa-sign-in-alt"></i> Đăng nhập
+          </button>
+
+          <div class="or-divider">Hoặc</div>
+
+          <button
+            type="button"
+            class="secondary-btn"
+            onclick="window.location.href='dangky.html'"
+          >
+            <i class="fas fa-user-plus"></i> Đăng ký tài khoản mới
+          </button>
+
+          <div class="back-home">
+            <a href="index.html"
+              ><i class="fas fa-arrow-left"></i> Quay lại Trang chủ</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Toggle password visibility
+      document
+        .getElementById("togglePassword")
+        .addEventListener("click", function () {
+          const passwordInput = document.getElementById("password");
+          const type =
+            passwordInput.getAttribute("type") === "password"
+              ? "text"
+              : "password";
+          passwordInput.setAttribute("type", type);
+          this.classList.toggle("fa-eye");
+          this.classList.toggle("fa-eye-slash");
+        });
+
+      // Xử lý đăng nhập
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+
+          // Hiệu ứng loading
+          const submitBtn = this.querySelector(".main-btn");
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Đang xử lý...';
+          submitBtn.disabled = true;
+
+          // Giả lập delay xử lý
+          setTimeout(function () {
+            // Kiểm tra đăng nhập admin
+            if (email === "admin" && password === "admin123") {
+              sessionStorage.setItem("isAdmin", "true");
+              sessionStorage.setItem("adminUser", "Administrator");
+
+              submitBtn.innerHTML =
+                '<i class="fas fa-check"></i> Đăng nhập thành công!';
+              submitBtn.style.background =
+                "linear-gradient(135deg, #28a745 0%, #218838 100%)";
+
+              setTimeout(function () {
+                window.location.href = "admin_page.html";
+              }, 1000);
+            }
+            // Kiểm tra đăng nhập người dùng thường (demo)
+            else if (email && password.length >= 6) {
+              sessionStorage.setItem("isLoggedIn", "true");
+              sessionStorage.setItem("userEmail", email);
+
+              submitBtn.innerHTML =
+                '<i class="fas fa-check"></i> Đăng nhập thành công!';
+              submitBtn.style.background =
+                "linear-gradient(135deg, #28a745 0%, #218838 100%)";
+
+              setTimeout(function () {
+                window.location.href = "index.html";
+              }, 1000);
+            } else {
+              submitBtn.innerHTML =
+                '<i class="fas fa-times"></i> Sai thông tin!';
+              submitBtn.style.background =
+                "linear-gradient(135deg, #dc3545 0%, #c82333 100%)";
+
+              setTimeout(function () {
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.background = "";
+                submitBtn.disabled = false;
+              }, 2000);
+
+              alert(
+                "Sai tài khoản hoặc mật khẩu!\n\nĐể đăng nhập Admin:\nTài khoản: admin\nMật khẩu: admin123"
+              );
+            }
+          }, 1000);
+        });
+
+      // Kiểm tra nếu đã đăng nhập
+      window.addEventListener("load", function () {
+        const isAdmin = sessionStorage.getItem("isAdmin");
+        const isLoggedIn = sessionStorage.getItem("isLoggedIn");
+
+        if (isAdmin === "true") {
+          window.location.href = "admin_page.html";
+        } else if (isLoggedIn === "true") {
+          window.location.href = "index.html";
+        }
+      });
+
+      // Enter để submit
+      document
+        .getElementById("email")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            document.getElementById("password").focus();
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+#cart-table {
+    padding: 30px;
+}
+
+#total-price {
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid #ccc;
+    padding: 15px 0;
+}
+
+.cart-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+
+.delete-btn {
+    padding: 6px 12px;
+    background-color: red;
+    color: white;
+    border: none;
+    cursor: pointer;
+}

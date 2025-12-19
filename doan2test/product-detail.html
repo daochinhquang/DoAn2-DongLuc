@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="trangchu.css" rel="stylesheet" />
+    <title>Chi tiết sản phẩm</title>
+
+    <!-- CSS riêng cho trang chi tiết (giữ như bạn đang có) -->
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+      .product-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 40px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        background-color: #fff;
+        border-radius: 8px;
+      }
+      .product-images {
+        position: relative;
+      }
+      .discount-badge {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background-color: #e74c3c;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+      }
+      .main-image img {
+        width: 100%;
+        border-radius: 8px;
+      }
+      .thumbnail-images {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .thumbnail {
+        width: 80px;
+        height: 80px;
+        border: 2px solid #ddd;
+        cursor: pointer;
+        border-radius: 4px;
+        overflow: hidden;
+        transition: border-color 0.3s;
+      }
+      .thumbnail.active,
+      .thumbnail:hover {
+        border-color: #e74c3c;
+      }
+      .thumbnail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .product-info {
+        padding: 10px 0;
+      }
+      .breadcrumb {
+        font-size: 12px;
+        color: #999;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+      }
+      .product-title {
+        font-size: 28px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+      .price-section {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: center;
+      }
+      .old-price {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 18px;
+      }
+      .current-price {
+        font-size: 32px;
+        font-weight: bold;
+        color: #e74c3c;
+      }
+
+      .product-details {
+        margin-bottom: 30px;
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+      }
+      .product-details li {
+        list-style: none;
+        padding: 8px 0;
+        font-size: 14px;
+        color: #666;
+      }
+      .product-details li::before {
+        content: "• ";
+        color: #e74c3c;
+        font-weight: bold;
+        margin-right: 6px;
+      }
+
+      .quantity-section {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .quantity-control {
+        display: flex;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .quantity-control button {
+        width: 40px;
+        border: none;
+        background: #f5f5f5;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      .quantity-control input {
+        width: 60px;
+        text-align: center;
+        border: none;
+        border-left: 1px solid #ddd;
+        border-right: 1px solid #ddd;
+      }
+
+      .btn {
+        padding: 12px 25px;
+        border-radius: 4px;
+        font-weight: bold;
+        text-transform: uppercase;
+        cursor: pointer;
+        border: none;
+      }
+      .btn-add-cart {
+        border: 2px solid #e74c3c;
+        background: #fff;
+        color: #333;
+      }
+      .btn-add-cart:hover {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .btn-buy-now {
+        background: #e74c3c;
+        color: #fff;
+      }
+      .btn-buy-now:hover {
+        background: #c0392b;
+      }
+
+      .description-section {
+        grid-column: 1/-1;
+        margin-top: 40px;
+        border-top: 2px solid #eee;
+        padding-top: 20px;
+      }
+      .description-title {
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        border-bottom: 3px solid #e74c3c;
+        display: inline-block;
+      }
+      .description-content {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        .product-container {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Bạn có thể giữ nguyên header/nav/footer của bạn ở đây -->
+    <!-- FIXED-ICON -->
+    <div class="fixed-icon">
+      <div class="icons phone">
+        <a href=""><i class="fa-solid fa-phone"></i></a>
+      </div>
+      <div class="icons mess">
+        <a href=""><i class="fa-brands fa-facebook-messenger"></i></a>
+      </div>
+      <div class="icons mail">
+        <a href=""><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <div class="icons locate">
+        <a href=""><i class="fa-solid fa-location-dot"></i></a>
+      </div>
+    </div>
+    <!-- HEADER -->
+    <header>
+      <div class="container">
+        <div class="main-header">
+          <div class="logo-container">
+            <div class="logo">
+              <div class="logo-text">Động Lực Sport</div>
+              <div class="tagline">Bay lên cùng bóng chuyền</div>
+            </div>
+          </div>
+          <div class="search-bar">
+            <input
+              placeholder="Bạn muốn tìm loại bóng chuyền như thế nào?"
+              type="text"
+            />
+            <button type="submit">
+              <img alt="Tìm kiếm" src="timkiem.png" />
+            </button>
+          </div>
+          <div class="right-section">
+            <div class="user-actions">
+              <a class="cart-icon" href="giohang.html"
+                ><img alt="Giỏ hàng" src="giohang.png"
+              /></a>
+              <a class="wishlist-icon" href="#"
+                ><img alt="Yêu thích" src="traitim.png"
+              /></a>
+              <a class="account-link" href="dangnhap.html"
+                ><img alt="Tài khoản" src="user.png" /> Tài khoản</a
+              >
+            </div>
+            <div class="hotline">
+              <div class="phone-icon">
+                <img alt="Hotline" src="phone.png" />
+              </div>
+              <div class="contact-info">
+                <div class="hotline-text">Hotline:</div>
+                <div class="phone-number">0869600890</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- NAVIGATOR -->
+    <div id="nav">
+      <div class="nav-content">
+        <!-- DROP-MENU -->
+        <div class="col-x-1">
+          <div class="nav-cont nav-content-1">
+            <a href="index.html" style="color: white; text-decoration: none"
+              >Trang chủ</a
+            >
+            <ul class="drop-menu-1"></ul>
+          </div>
+        </div>
+        <div class="col-x-1">
+          <div class="nav-cont nav-content-2">
+            <a
+              href="product-detail.html"
+              style="color: white; text-decoration: none"
+              >Chi Tiết Sản phẩm</a
+            >
+            <div class="drop-menu-2">
+              <div class="col-x-3">
+                <ul>
+                  <li>Bóng chuyền da</li>
+                  <li>Bóng chuyền hơi</li>
+                  <li>Quần áo bóng chuyền</li>
+                  <li>Giày bóng chuyền</li>
+                  <li>Băng cổ tay</li>
+                </ul>
+              </div>
+              <div class="col-x-3">
+                <ul>
+                  <li>Bóng thi đấu tiêu chuẩn</li>
+                  <li>Bóng tập luyện</li>
+                  <li>Đai bảo vệ gối</li>
+                  <li>Tất thể thao</li>
+                  <li>Balo bóng chuyền</li>
+                </ul>
+              </div>
+              <div class="col-x-3">
+                <ul>
+                  <li>Lưới bóng chuyền</li>
+                  <li>Cột lưới bóng chuyền</li>
+                  <li>Bó gối bóng chuyền</li>
+                  <li>Bảo vệ cổ chân</li>
+                  <li>Bơm bóng + kim</li>
+                </ul>
+              </div>
+              <div class="col-x-3">
+                <ul>
+                  <li>Phụ kiện trọng tài</li>
+                  <li>Thảm sân tập</li>
+                  <li>Dụng cụ huấn luyện</li>
+                  <li>Túi đựng bóng</li>
+                  <li>Bộ tiêu chuẩn thi đấu</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-x-1">
+          <div class="nav-cont nav-content-3">
+            <a href="tintuc.html" style="color: white; text-decoration: none"
+              >Tin tức</a
+            >
+          </div>
+        </div>
+        <div class="col-x-1">
+          <div class="nav-cont nav-content-4">
+            <a href="gioithieu.html" style="color: white; text-decoration: none"
+              >Giới thiệu</a
+            >
+          </div>
+        </div>
+        <div class="col-x-1">
+          <div class="nav-cont nav-content-5">
+            <a href="lienhe.html" style="color: white; text-decoration: none"
+              >Liên hệ</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <main>
+      <!-- JS sẽ render toàn bộ nội dung sản phẩm vào đây -->
+      <div id="productRoot"></div>
+    </main>
+
+    <!-- Data + logic -->
+    <script src="products-data.js"></script>
+    <script src="product-detail.js"></script>
+  </body>
+</html>

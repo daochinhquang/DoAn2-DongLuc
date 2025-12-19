@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://theme.hstatic.net/1000324420/1000664192/14/favicon.png?v=52"
+      rel="shortcut icon"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="dangky.css" />
+    <title>Đăng ký - Động Lực Sport</title>
+  </head>
+
+  <body>
+    <div class="register-container">
+      <div class="register-box">
+        <div class="logo-text">Động Lực Sport</div>
+        <div class="tagline">Bay lên cùng bóng chuyền</div>
+        <h2>Tạo tài khoản mới</h2>
+
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="fullname">Họ và tên</label>
+            <input
+              type="text"
+              id="fullname"
+              placeholder="Nhập họ tên đầy đủ"
+              required
+            />
+            <div class="error-text" id="errFullname"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Tài khoản / Email</label>
+            <input
+              type="text"
+              id="email"
+              placeholder="Nhập tài khoản hoặc email"
+              required
+            />
+            <div class="error-text" id="errEmail"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Tạo mật khẩu (>= 6 ký tự)"
+              required
+            />
+            <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+            <div class="error-text" id="errPassword"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Xác nhận mật khẩu</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Nhập lại mật khẩu"
+              required
+            />
+            <i class="fas fa-eye password-toggle" id="toggleConfirm"></i>
+            <div class="error-text" id="errConfirm"></div>
+          </div>
+
+          <button type="submit" class="main-btn">
+            <i class="fas fa-user-plus"></i> Đăng ký
+          </button>
+
+          <div class="or-divider">Hoặc</div>
+
+          <button
+            type="button"
+            class="secondary-btn"
+            onclick="window.location.href='dangnhap.html'"
+          >
+            <i class="fas fa-sign-in-alt"></i> Đã có tài khoản? Đăng nhập
+          </button>
+
+          <div class="back-home">
+            <a href="index.html"
+              ><i class="fas fa-arrow-left"></i> Quay lại Trang chủ</a
+            >
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // ===== Helpers =====
+      function showError(id, msg) {
+        const el = document.getElementById(id);
+        el.style.display = msg ? "block" : "none";
+        el.textContent = msg || "";
+      }
+
+      function isEmailLike(value) {
+        // chấp nhận "tài khoản" hoặc "email", nếu có @ thì kiểm tra regex email đơn giản
+        if (!value.includes("@")) return true;
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      }
+
+      function getUsers() {
+        return JSON.parse(localStorage.getItem("users")) || [];
+      }
+
+      function saveUsers(users) {
+        localStorage.setItem("users", JSON.stringify(users));
+      }
+
+      // ===== Toggle password visibility =====
+      function toggleInputType(inputId, iconEl) {
+        const input = document.getElementById(inputId);
+        const type =
+          input.getAttribute("type") === "password" ? "text" : "password";
+        input.setAttribute("type", type);
+        iconEl.classList.toggle("fa-eye");
+        iconEl.classList.toggle("fa-eye-slash");
+      }
+
+      document
+        .getElementById("togglePassword")
+        .addEventListener("click", function () {
+          toggleInputType("password", this);
+        });
+
+      document
+        .getElementById("toggleConfirm")
+        .addEventListener("click", function () {
+          toggleInputType("confirmPassword", this);
+        });
+
+      // ===== Register submit =====
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // clear errors
+          showError("errFullname", "");
+          showError("errEmail", "");
+          showError("errPassword", "");
+          showError("errConfirm", "");
+
+          const fullname = document.getElementById("fullname").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          let ok = true;
+
+          if (!fullname) {
+            showError("errFullname", "Vui lòng nhập họ và tên.");
+            ok = false;
+          }
+
+          if (!email) {
+            showError("errEmail", "Vui lòng nhập tài khoản hoặc email.");
+            ok = false;
+          } else if (!isEmailLike(email)) {
+            showError("errEmail", "Email không hợp lệ.");
+            ok = false;
+          } else if (email.toLowerCase() === "admin") {
+            showError(
+              "errEmail",
+              "Tài khoản 'admin' đã được dùng cho quản trị."
+            );
+            ok = false;
+          }
+
+          if (!password || password.length < 6) {
+            showError("errPassword", "Mật khẩu phải có ít nhất 6 ký tự.");
+            ok = false;
+          }
+
+          if (confirmPassword !== password) {
+            showError("errConfirm", "Mật khẩu xác nhận không khớp.");
+            ok = false;
+          }
+
+          if (!ok) return;
+
+          // loading
+          const submitBtn = this.querySelector(".main-btn");
+          const originalText = submitBtn.innerHTML;
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin"></i> Đang tạo tài khoản...';
+          submitBtn.disabled = true;
+
+          setTimeout(() => {
+            const users = getUsers();
+
+            const existed = users.some(
+              (u) => (u.email || "").toLowerCase() === email.toLowerCase()
+            );
+            if (existed) {
+              submitBtn.innerHTML =
+                '<i class="fas fa-times"></i> Tài khoản đã tồn tại!';
+              submitBtn.style.background =
+                "linear-gradient(135deg, #dc3545 0%, #c82333 100%)";
+
+              setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.style.background = "";
+                submitBtn.disabled = false;
+              }, 1800);
+
+              alert(
+                "Tài khoản/Email này đã được đăng ký. Vui lòng dùng tài khoản khác!"
+              );
+              return;
+            }
+
+            users.push({
+              fullname,
+              email,
+              password, // demo: lưu plain text (thực tế phải hash + backend)
+              createdAt: new Date().toISOString(),
+            });
+
+            saveUsers(users);
+
+            submitBtn.innerHTML =
+              '<i class="fas fa-check"></i> Đăng ký thành công!';
+            submitBtn.style.background =
+              "linear-gradient(135deg, #28a745 0%, #218838 100%)";
+
+            setTimeout(() => {
+              window.location.href = "dangnhap.html";
+            }, 900);
+          }, 800);
+        });
+
+      // Enter để chuyển focus
+      document
+        .getElementById("fullname")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") document.getElementById("email").focus();
+        });
+      document
+        .getElementById("email")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") document.getElementById("password").focus();
+        });
+    </script>
+  </body>
+</html>
